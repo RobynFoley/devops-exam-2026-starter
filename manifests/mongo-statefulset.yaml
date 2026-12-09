@@ -53,3 +53,4 @@ spec:
       - name: mongo-volume
         persistentVolumeClaim:
           claimName: mongo-pvc
+          
