@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rust-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-pod
+  template:
+    metadata:
+      labels:
+        app: api-pod
+    spec:
+      containers:
+      - image: doconnor/rust-api:1.0-amd64
+        name: rust-api
+        env:
+        # Host names are the service names: my-mongodb and my-redis.
+        - name: MONGODB_URI
+          valueFrom:
+            secretKeyRef:
+              name: mongo-secret
+              key: MONGODB_URI
+        - name: REDIS_URI
+          value: "redis://my-redis"
+        - name: ENABLE_WRITING_HANDLERS
+          value: "false"
+        - name: RUST_LOG
+          value: "debug"
+        ports:
+        - containerPort: 9000
